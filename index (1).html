@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo secreto das meninas</title>
+<meta name="description" content="Página de amigo secreto onde cada participante sobe sua foto e monta uma vitrine de presentes que gostaria de ganhar. Cada desejo tem título, link, opção de produto exato ou parecido e uma dica como tamanho ou cor. Visual de loja de design ousada: fundo rosa, título gigante amarelo condensado, etiquetas vermelhas e blocos de cores fortes. Também conhecida como lista de desejos, wishlist de Natal ou lista de presentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loja de design ousada e divertida — vitrine pop, confiante, sem fofura.
+   IDEA: um e-commerce de móveis pop; cada amiga é uma "coleção" e cada desejo um produto da vitrine.
+   PICTURE: título gigante AMIGO SECRETO em amarelo sobre rosa, com um presente de vidro verde-limão por cima e etiquetas vermelhas soltas.
+   COLOUR and TYPE: rosa #ec7f8c, amarelo #f5e11a, vermelho #e5323c, blocos laranja/rosa/roxo/verde/azul; Anton nos títulos, Archivo no texto, Space Mono nas notas.
+   LAYOUT: hero rosa de borda a borda; faixa "As meninas" como Bestsellers; manifesto escalonado; uma vitrine colorida por amiga. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f2f0,#121212);--ink:light-dark(#232323,#f1f1f1);--mut:light-dark(#6b6b6b,#a9a9a9);--line:light-dark(#dedcd8,#2c2c2c);--pink:#ec7f8c;--yel:#f5e11a;--red:#e5323c;--card:light-dark(#fff,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+.band{padding:clamp(28px,4vw,64px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pillb{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-family:Anton,sans-serif;font-size:15px;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pink);color:#1d1d1d;padding:14px max(4vw,14px) 0}
+.nav{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto}
+.logo{font-family:Anton,sans-serif;font-size:20px;flex:none}.logo i{font-style:normal;color:#fff}
+.navs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-left:auto;padding:2px}
+.navs::-webkit-scrollbar{display:none}
+.navs a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#f3f2f0;color:#1d1d1d;text-decoration:none;font-family:Anton,sans-serif;font-size:14px;letter-spacing:.02em;border:1.5px solid #1d1d1d}
+.hero{background:var(--pink);color:#1d1d1d;position:relative;overflow:hidden;padding:clamp(12px,2vw,24px) max(4vw,14px) clamp(28px,4vw,56px)}
+.giant{font-family:Anton,Impact,sans-serif;color:var(--yel);font-size:clamp(76px,17.5vw,240px);line-height:.86;text-transform:uppercase;letter-spacing:-.02em;max-width:1240px;margin:0 auto;position:relative}
+.giant span{display:block}.giant span+span{text-align:right}
+.chip{position:absolute;background:var(--red);color:#fff;font-family:Anton,sans-serif;font-size:clamp(11px,1.3vw,15px);padding:3px 8px;border-radius:3px;letter-spacing:.02em;line-height:1.3;z-index:3}
+.gift{position:absolute;left:50%;top:clamp(40px,7vw,90px);width:clamp(190px,34vw,430px);transform:translateX(-50%);z-index:2;filter:drop-shadow(0 30px 30px rgba(80,20,30,.35));animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-10px) rotate(-2deg)}}
+.under{max-width:1240px;margin:clamp(60px,12vw,150px) auto 0;display:grid;grid-template-columns:1fr minmax(0,440px);gap:20px;position:relative;z-index:4}
+.under p{grid-column:2;margin:0;font-family:Anton,sans-serif;font-size:clamp(20px,2.3vw,27px);line-height:1.12;color:#fff}
+.cta{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--yel);color:#1d1d1d;text-decoration:none;font-family:Anton,sans-serif;font-size:15px;letter-spacing:.03em}
+.status{grid-column:2;font:13px/1.4 "Space Mono",monospace;color:#3a1218}
+@media(max-width:600px){.under{grid-template-columns:1fr;margin-top:min(62vw,280px)}.under p,.cta,.status{grid-column:1}.chip.h{display:none}.gift{top:clamp(70px,24vw,120px);width:62vw}}
+</style>
+<div class="top"><div class="nav"><span class="logo">AMIGO<i>SECRETO</i></span><nav class="navs" id="navs" aria-label="Participantes"></nav></div></div>
+<header class="hero">
+  <h1 class="giant" aria-label="Amigo secreto"><span>Amigo</span><span>Secreto</span>
+    <b class="chip" style="left:9%;top:18%">Surpresa</b>
+    <b class="chip h" style="left:38%;top:9%">Carinho</b>
+    <b class="chip" style="right:9%;top:6%">Mimos</b>
+    <b class="chip h" style="left:4%;top:62%">Sem erro</b>
+    <b class="chip" style="right:6%;top:58%">2026</b>
+  </h1>
+  <svg class="gift" viewBox="0 0 300 300" aria-hidden="true">
+    <defs>
+      <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ff7a" stop-opacity=".95"/><stop offset=".55" stop-color="#b6e01e" stop-opacity=".85"/><stop offset="1" stop-color="#7fae0c" stop-opacity=".95"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4f53a"/><stop offset="1" stop-color="#9ccc12"/></linearGradient>
+      <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff35a"/><stop offset="1" stop-color="#e8c90c"/></linearGradient>
+      <radialGradient id="sh" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M150 52 C120 10 72 18 84 46 C92 64 128 62 150 58 C172 62 208 64 216 46 C228 18 180 10 150 52Z" fill="url(#rb)" stroke="#c9a800" stroke-width="2"/>
+    <path d="M150 54 C132 30 104 30 106 44" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+    <rect x="58" y="118" width="184" height="160" rx="22" fill="url(#gb)" stroke="#6f9a08" stroke-width="2"/>
+    <rect x="44" y="70" width="212" height="58" rx="18" fill="url(#gl)" stroke="#6f9a08" stroke-width="2"/>
+    <rect x="134" y="70" width="32" height="208" fill="url(#rb)" opacity=".95"/>
+    <rect x="58" y="118" width="184" height="160" rx="22" fill="url(#sh)"/>
+    <path d="M70 140 Q72 236 92 262" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+    <path d="M58 84 Q120 74 250 82" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="150" cy="62" r="14" fill="url(#rb)" stroke="#c9a800" stroke-width="2"/>
+  </svg>
+  <div class="under">
+    <p>Sua lista de desejos vira o presente certo. Feita para amigas, mimos sem erro e zero troca no dia seguinte.</p>
+    <a class="cta" href="#meninas">VER AS VITRINES <span aria-hidden="true">→</span></a>
+    <div class="status" id="status" role="status">Carregando as vitrines…</div>
+  </div>
+</header>
+
+<style>
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.hd h2{font-size:clamp(26px,3.4vw,36px)}
+.hd a{font-family:Anton,sans-serif;color:inherit;text-decoration:none;font-size:15px}
+.girls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line)}
+.girl{all:unset;cursor:pointer;position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff;transition:filter .2s}
+.girl:hover{filter:saturate(1.15) brightness(1.04)}
+.girl:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.girl .t{display:flex;justify-content:space-between;font-family:Anton,sans-serif;font-size:12px;letter-spacing:.04em}
+.girl .ph{width:72%;aspect-ratio:1;border-radius:50%;margin:0 auto;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.28);box-shadow:0 18px 24px -10px rgba(0,0,0,.35)}
+.girl .ph img{width:100%;height:100%;object-fit:cover}
+.girl .ph span{font-family:Anton,sans-serif;font-size:clamp(40px,6vw,72px)}
+.girl .b{display:flex;justify-content:space-between;align-items:baseline;font-family:Anton,sans-serif;font-size:clamp(16px,1.8vw,21px);gap:6px}
+.girl .b small{font-size:13px;white-space:nowrap}
+.heart{width:16px;height:16px}
+@media(max-width:700px){.girls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.girls::-webkit-scrollbar{display:none}.girl{flex:0 0 46%;scroll-snap-align:start}}
+.manif{padding-top:clamp(40px,6vw,90px)}
+.manif small{display:block;text-align:center;font:12px "Space Mono",monospace;color:var(--mut);margin-bottom:16px}
+.manif h2{font-size:clamp(26px,4vw,48px);line-height:1.04;color:var(--ink)}
+.manif h2 span{display:block}.manif h2 span:nth-child(2){padding-left:25%}.manif h2 span:nth-child(3){padding-left:50%}
+.manif p{font:13px/1.45 "Space Mono",monospace;max-width:34ch;margin:16px 0 0 50%;color:var(--ink)}
+@media(max-width:600px){.manif h2 span:nth-child(n){padding-left:0}.manif p{margin-left:0}}
+</style>
+<section class="band" id="meninas"><div class="wrap">
+  <div class="hd"><h2>As meninas</h2><a href="#paula">Ver todas →</a></div>
+  <div class="girls" id="girls"></div>
+  <div class="manif">
+    <small>(COMO FUNCIONA)</small>
+    <h2><span>Presente com intenção:</span><span>cada uma monta a sua vitrine,</span><span>quem te tirou acerta em cheio.</span></h2>
+    <p>Toque no seu nome, suba sua foto e adicione o que gostaria de ganhar: título, link e uma dica (tamanho, cor, o que for). Marque se tem que ser exatamente aquele ou se vale um parecido. Ninguém conta quem tirou quem.</p>
+  </div>
+</div></section>
+
+<style>
+.person{border-top:1px solid var(--line)}
+.phd{display:flex;gap:clamp(14px,3vw,28px);align-items:center;flex-wrap:wrap}
+.big{width:clamp(84px,12vw,124px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;color:#fff}
+.big img{width:100%;height:100%;object-fit:cover}.big span{font-family:Anton,sans-serif;font-size:52px}
+.phd h2{font-size:clamp(44px,8vw,96px);text-transform:uppercase}
+.phd .meta{font:13px "Space Mono",monospace;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--yel);color:#1d1d1d;font-family:Anton,sans-serif;font-size:15px;letter-spacing:.03em}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:0;margin-top:24px;border:1px solid var(--line)}
+.item{display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tile{position:relative;aspect-ratio:1;display:grid;place-items:center;color:#fff;overflow:hidden}
+.tile img{width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.28));border-radius:6px}
+.tile .noimg{font-family:Anton,sans-serif;font-size:clamp(28px,4vw,44px);text-transform:uppercase;text-align:center;padding:0 18px;line-height:1;opacity:.92;overflow-wrap:anywhere}
+.tile .lb{position:absolute;top:10px;left:12px;font-family:Anton,sans-serif;font-size:12px;letter-spacing:.05em}
+.tile a.lk{position:absolute;top:6px;right:6px;width:40px;height:40px;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:20px}
+.tile .nm{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;gap:8px;font-family:Anton,sans-serif;font-size:17px;line-height:1.1}
+.tile .nm b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .nm span{flex:none;font-size:13px}
+.info{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info .obs{margin:0;font:13px/1.45 "Space Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.info .row{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.empty{grid-column:1/-1;padding:36px 20px;text-align:center;font:13px "Space Mono",monospace;color:var(--mut)}
+</style>
+<main id="people"></main>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(236,127,140,.7)}
+.form{padding:22px;display:flex;flex-direction:column;gap:15px}
+.form h2{font-size:32px;text-transform:uppercase}
+.lab{font-family:Anton,sans-serif;font-size:15px;letter-spacing:.02em;display:flex;flex-direction:column;gap:6px}
+.lab span{font:12px "Space Mono",monospace;color:var(--mut);letter-spacing:0}
+.form input[type=text],.form input[type=url],.form textarea{width:100%;font:16px Archivo,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.form textarea{min-height:92px;resize:vertical}
+.ipick{display:flex;align-items:center;gap:12px}
+.ithumb{width:104px;aspect-ratio:1;border-radius:12px;border:2px dashed var(--line);background:var(--bg);color:var(--mut);font-family:Anton,sans-serif;padding:0;overflow:hidden;display:grid;place-items:center}
+.ithumb img{width:100%;height:100%;object-fit:cover}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice label{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}
+.choice input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.choice label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--pink) 18%,transparent)}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:0}
+.fbtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:600px){.choice{grid-template-columns:1fr}}
+footer{background:var(--yel);color:#1d1d1d;padding:28px max(4vw,14px);font-family:Anton,sans-serif;font-size:clamp(18px,2.4vw,24px);text-align:center}
+</style>
+<dialog id="dlg">
+  <form class="form" id="wf" novalidate>
+    <h2 id="ftitle">Novo desejo</h2>
+    <label class="lab">Título
+      <input type="text" id="fT" maxlength="120" placeholder="Ex.: Perfume floral 50ml" required>
+    </label>
+    <label class="lab">Link <span>cole o endereço da loja (opcional)</span>
+      <input type="url" id="fL" maxlength="600" placeholder="https://…" inputmode="url">
+    </label>
+    <div class="lab">Esse produto é…</div>
+    <div class="choice">
+      <label><input type="radio" name="ex" value="1" checked> Exatamente esse</label>
+      <label><input type="radio" name="ex" value="0"> Esse ou parecidos</label>
+    </div>
+    <label class="lab">Observação ou dica
+      <textarea id="fO" maxlength="500" placeholder="Coloque o tamanho, alguma especificação ou mais alguma coisa para quem te pegou saber."></textarea>
+    </label>
+    <p class="err" id="ferr"></p>
+    <div class="fbtns">
+      <button type="button" class="btn ghost" id="fcancel">Cancelar</button>
+      <button type="submit" class="btn" id="fsave">Salvar desejo</button>
+    </div>
+  </form>
+</dialog>
+<input type="file" id="pic" accept="image/*" hidden>
+<footer>Shhh… ninguém conta quem tirou quem.</footer>
+
+<script>
+// >>> COLE AQUI o endereço do App da Web (termina em /exec), entre as aspas:
+const API="https://script.google.com/macros/s/AKfycbyN8h38-MQcH7EjXwxKO4gLLBCNm8AqSGggMHqRUYdm4WoLH9VoV_diBPOvJpQEbA8h/exec";
+{
+const P=[["paula","Paula","#f5a800"],["taina","Tainá","#f08cc0"],["duda","Duda","#b57fdc"],["isabel","Isabel","#6cc94c"],["bella","Bella","#4fb7e6"]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okImg=s=>typeof s==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
+const okUrl=s=>typeof s==="string"&&/^https:\/\/[^\s"'<>]+$/i.test(s);
+const $=id=>document.getElementById(id);
+const HEART=`<svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>`;
+const live=/^https:\/\/script\.google\.com\//.test(API);
+let fotos={},wishes=[],ready=false,editing=null,forWho=null,picWho=null,last="";
+
+const av=(k,n)=>okImg(fotos[k])?`<img src="${fotos[k]}" alt="Foto de ${esc(n)}">`:`<span aria-hidden="true">${esc(n[0])}</span>`;
+const countOf=k=>wishes.filter(w=>w.perfil===k).length;
+const plural=n=>n===0?"nenhum desejo ainda":n===1?"1 desejo":n+" desejos";
+
+function renderTop(){
+  $("navs").innerHTML=P.map(([k,n])=>`<a href="#${k}">${esc(n)}</a>`).join("");
+  $("girls").innerHTML=P.map(([k,n,c])=>`<button class="girl" data-go="${k}" style="background:${c}">
+    <span class="t"><span>DESEJOS</span>${HEART}</span><span class="ph">${av(k,n)}</span>
+    <span class="b"><span>${esc(n)}</span><small>${countOf(k)} ${countOf(k)===1?"item":"itens"}</small></span></button>`).join("");
+}
+function renderPeople(){
+  $("people").innerHTML=P.map(([k,n,c])=>`<section class="person band" id="${k}"><div class="wrap">
+    <div class="phd"><div class="big" style="background:${c}">${av(k,n)}</div>
+      <div><h2>${esc(n)}</h2><div class="meta">(${plural(countOf(k))} na vitrine)</div>
+      <div class="acts"><button class="btn" data-add="${k}" ${live?"":"disabled"}>+ ADICIONAR DESEJO</button>
+      <button class="btn ghost" data-pic="${k}" ${live?"":"disabled"}>${okImg(fotos[k])?"TROCAR FOTO":"SUBIR MINHA FOTO"}</button></div></div></div>
+    <div class="shop" id="shop-${k}"></div></div></section>`).join("");
+  P.forEach(([k])=>renderShop(k));
+}
+function renderShop(k){
+  const el=$("shop-"+k);if(!el)return;
+  const c=P.find(p=>p[0]===k)[2];
+  const list=wishes.filter(w=>w.perfil===k).sort((a,b)=>(a.criado||0)-(b.criado||0));
+  if(!list.length){el.innerHTML=`<div class="empty">${ready?"Vitrine vazia. Toque em “+ Adicionar desejo” para colocar o primeiro.":"Carregando…"}</div>`;return}
+  el.innerHTML=list.map(w=>`<article class="item"><div class="tile" style="background:${c}">
+      ${okUrl(w.img)?`<img src="${esc(w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noimg',textContent:this.dataset.t}))" data-t="${esc(w.titulo)}">`:`<span class="noimg">${esc(w.titulo)}</span>`}
+      <span class="lb">${w.exato?"EXATAMENTE ESSE":"ESSE OU PARECIDO"}</span>
+      ${okUrl(w.link)?`<a class="lk" href="${esc(w.link)}" target="_blank" rel="noopener" aria-label="Abrir na loja">↗</a>`:""}
+      <div class="nm"><b>${esc(w.titulo)}</b>${okUrl(w.link)?`<span>VER LOJA</span>`:""}</div></div>
+    <div class="info">${w.obs?`<p class="obs">${esc(w.obs)}</p>`:""}
+      <div class="row"><button class="btn ghost small" data-edit="${esc(w.id)}">EDITAR</button><button class="btn ghost small" data-del="${esc(w.id)}">REMOVER</button></div></div>
+  </article>`).join("");
+}
+function renderAll(){renderTop();renderPeople()}
+function setStatus(s){$("status").textContent=s}
+
+async function api(body){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.erro||"erro");return j;
+}
+async function load(){
+  if(!live)return;
+  try{
+    const r=await fetch(API+"?t="+Date.now());const j=await r.json();
+    const sig=JSON.stringify(j);if(sig===last&&ready)return;last=sig;
+    fotos={};Object.entries(j.perfis||{}).forEach(([k,v])=>{if(okImg(v))fotos[k]=v});
+    wishes=(j.desejos||[]).map(v=>({id:String(v.id||""),perfil:String(v.perfil||""),titulo:String(v.titulo||""),link:String(v.link||""),obs:String(v.obs||""),exato:!!v.exato,img:String(v.img||""),criado:+v.criado||0})).filter(w=>w.id&&P.some(p=>p[0]===w.perfil));
+    if(!ready){ready=true;setStatus("Toque no seu nome e monte sua vitrine.")}
+    if(!$("dlg").open)renderAll();
+  }catch(e){if(!ready)setStatus("Não deu para carregar as vitrines. Confira sua conexão.")}
+}
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.go){$(t.dataset.go).scrollIntoView({behavior:"smooth"});return}
+  if(t.dataset.add){openForm(t.dataset.add,null);return}
+  if(t.dataset.pic){picWho=t.dataset.pic;$("pic").value="";$("pic").click();return}
+  if(t.dataset.edit){const w=wishes.find(x=>x.id===t.dataset.edit);if(w)openForm(w.perfil,w);return}
+  if(t.dataset.del){
+    if(t.dataset.sure!=="1"){t.dataset.sure="1";t.textContent="CONFIRMAR?";setTimeout(()=>{if(t.isConnected){t.dataset.sure="";t.textContent="REMOVER"}},4000);return}
+    t.disabled=true;t.textContent="APAGANDO…";
+    try{await api({acao:"apagar",id:t.dataset.del});await load()}catch(err){t.disabled=false;t.textContent="REMOVER";setStatus("Não deu para remover. Tente de novo.")}
+  }
+});
+
+function openForm(k,w){
+  forWho=k;editing=w;
+  const n=P.find(p=>p[0]===k)[1];
+  $("ftitle").textContent=w?"Editar desejo":"Desejo da "+n;
+  $("fT").value=w?w.titulo:"";$("fL").value=w?w.link:"";$("fO").value=w?w.obs:"";
+  document.querySelector(`input[name=ex][value="${w&&!w.exato?"0":"1"}"]`).checked=true;
+  $("ferr").textContent="";$("fsave").disabled=false;$("fsave").textContent="Salvar desejo";
+  $("dlg").showModal();setTimeout(()=>$("fT").focus(),50);
+}
+$("fcancel").addEventListener("click",()=>$("dlg").close());
+$("dlg").addEventListener("close",()=>renderAll());
+$("wf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const titulo=$("fT").value.trim();let link=$("fL").value.trim();const obs=$("fO").value.trim();
+  const exato=document.querySelector("input[name=ex]:checked").value==="1";
+  if(!titulo){$("ferr").textContent="Dê um título para o seu desejo.";$("fT").focus();return}
+  const u=link.match(/https?:\/\/\S+/i);if(u)link=u[0];
+  if(link&&!/^[a-z]+:\/\//i.test(link))link="https://"+link;
+  if(/^http:\/\//i.test(link))link=link.replace(/^http:/i,"https:");
+  if(link&&!okUrl(link)){$("ferr").textContent="Esse link não parece válido.";return}
+  $("fsave").disabled=true;$("fsave").textContent=link?"Buscando a foto…":"Salvando…";$("ferr").textContent="";
+  try{
+    await api({acao:"salvar",id:editing?editing.id:"",perfil:forWho,titulo,link,obs,exato});
+    $("dlg").close();await load();
+  }catch(err){$("fsave").disabled=false;$("fsave").textContent="Salvar desejo";$("ferr").textContent="Não deu para salvar. Tente de novo."}
+});
+
+async function shrink(f,S){
+  const url=URL.createObjectURL(f);const img=new Image();
+  try{await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url})}finally{setTimeout(()=>URL.revokeObjectURL(url),0)}
+  const w=img.naturalWidth,h=img.naturalHeight,m=Math.min(w,h),c=document.createElement("canvas");c.width=c.height=S;
+  c.getContext("2d").drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,S,S);
+  let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>45000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}
+  return d;
+}
+$("pic").addEventListener("change",async()=>{
+  const f=$("pic").files[0];if(!f||!picWho)return;
+  const who=picWho;setStatus("Enviando foto…");
+  try{await api({acao:"foto",perfil:who,foto:await shrink(f,240)});await load();setStatus("Foto salva!")}
+  catch(err){setStatus("Não deu para salvar a foto. Tente outra imagem.")}
+});
+
+renderAll();
+if(!live)setStatus("Falta colar o endereço do Apps Script no arquivo (linha const API).");
+else{load();setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()})}
+}
+</script>
+</body>
+</html>
